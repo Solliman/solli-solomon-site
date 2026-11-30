@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-10-31",
+ "aggiornato": "2026-11-30",
  "plugin": {
   "SW Wave": {
    "versione": "2.2.0",
@@ -52,9 +52,9 @@
    "note": "DAL VIVO: con Logic in play le barre seguono gli ultimi 2 secondi, così mentre giri un EQ vedi subito il cambiamento; la linea bianca resta la forma di tutto il brano. Ogni consiglio su una frequenza (per esempio 350 Hz) è segnato sulla sua barra con il numero, e in alto la riga “era → ora” con ✓ quando è a posto. SEGNA PRIMA lascia delle tacche grigie per confrontare prima e dopo."
   },
   "SW Kick": {
-   "versione": "1.2.0",
-   "zip": "https://sollisolomon.com/plugin/SW-Kick-1.2.0.zip",
-   "note": "COMP e uscita professionale senza crepe; 4 preset Pro (909 Pro, Techno Pro, 808 Pro, House Pro) tarati misurando kick di librerie professionali (Unity Records, FF True Love): corpo 80-200 Hz da -3,5 a -7,5 dB sotto il sub (prima fino a -26), picco -1,2 dBFS, crest 3-6 dB. Una istanza nuova parte da 909 Pro. VELOCITY si applica dopo compressore e uscita (da 127 a 20: -11 dB, prima -0,8) e il colpo "
+   "versione": "1.5.0",
+   "zip": "https://sollisolomon.com/plugin/SW-Kick-1.5.0.zip",
+   "note": "Prima di aggiornare finisci i brani aperti: dalla tua versione alcuni comandi ora suonano diversi. Nuovi SCATTO (il \"tok\" dei kick moderni) e RUMBLE A STRATI (tipi Riverbero, Intonato, Grana e secondo strato), più sei preset tarati su kick e rumble professionali. I progetti e i preset di prima suonano identici, campione per campione."
   }
  }
 }
