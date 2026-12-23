@@ -117,8 +117,18 @@ if (btnShowMore && musicGrid) {
 
     function renderTracks() {
         allTracks.forEach((track, i) => {
-            track.style.display = i < visibleTrackCount ? 'flex' : 'none';
+            const isVisible = i < visibleTrackCount;
+            track.style.display = isVisible ? 'flex' : 'none';
             track.classList.toggle('is-last-visible', i === visibleTrackCount - 1);
+            if (isVisible && i >= TRACKS_PAGE_SIZE) {
+                const iframe = track.querySelector('.disco-player iframe');
+                if (iframe && iframe.dataset.loaded !== '1') {
+                    iframe.dataset.loaded = '1';
+                    iframe.removeAttribute('loading');
+                    const src = iframe.getAttribute('src');
+                    if (src) iframe.setAttribute('src', src);
+                }
+            }
         });
         btnShowMore.style.display = visibleTrackCount >= allTracks.length ? 'none' : 'inline-block';
         if (btnShowLess) {
@@ -359,4 +369,36 @@ if (waveCanvas) {
         requestAnimationFrame(drawWave);
     }
     drawWave();
+}
+
+// CONTO ALLA ROVESCIA PROSSIMA USCITA
+const releaseCountdown = document.getElementById('release-countdown');
+if (releaseCountdown) {
+    const targetMs = Date.parse(releaseCountdown.dataset.target || '');
+    if (!Number.isNaN(targetMs)) {
+        const dEl = releaseCountdown.querySelector('[data-cd="d"]');
+        const hEl = releaseCountdown.querySelector('[data-cd="h"]');
+        const mEl = releaseCountdown.querySelector('[data-cd="m"]');
+        const sEl = releaseCountdown.querySelector('[data-cd="s"]');
+        const pad = n => String(n).padStart(2, '0');
+        let timerId = null;
+        function updateCountdown() {
+            const diff = Math.max(0, targetMs - Date.now());
+            const totalSec = Math.floor(diff / 1000);
+            const days = Math.floor(totalSec / 86400);
+            const hours = Math.floor((totalSec % 86400) / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            if (dEl) dEl.textContent = pad(days);
+            if (hEl) hEl.textContent = pad(hours);
+            if (mEl) mEl.textContent = pad(mins);
+            if (sEl) sEl.textContent = pad(secs);
+            if (diff === 0 && timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        }
+        updateCountdown();
+        timerId = setInterval(updateCountdown, 1000);
+    }
 }
